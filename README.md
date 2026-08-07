@@ -1,51 +1,116 @@
-# API DE FILMES USANDO REACTJS
+# CineVerse
 
-Por [Diego Candido](https://diegocandido.com)
+Aplicação web de catálogo de filmes criada com React e integrada à API do [TMDB](https://www.themoviedb.org/). Ela permite explorar títulos, pesquisar filmes, consultar detalhes, criar uma conta e montar uma lista pessoal.
 
+## Funcionalidades
 
-Montei esse projeto bem básico para consumir uma API Rest com lista de filmes.
+- Exploração de filmes populares e da seção **Melhores avaliados**.
+- Menu de categorias: Ação, Comédia, Drama, Terror e Ficção científica.
+- Pesquisa reativa: os resultados são atualizados após uma pequena pausa na digitação.
+- Página de detalhes em `/movie/:id`, com informações, gêneros e trailer quando disponível.
+- Cadastro e login com validação básica de nome, e-mail e senha.
+- Lista pessoal de favoritos, acessível em **Minha lista**.
+- Compartilhamento da lista por meio do recurso nativo do dispositivo ou cópia para a área de transferência.
+- Comentários nos filmes para usuários autenticados.
 
+> Nesta versão, contas, favoritos e comentários são armazenados no `localStorage` do navegador. Portanto, os dados ficam disponíveis apenas no mesmo navegador e dispositivo. Para uso em produção, o ideal é integrar um backend e banco de dados.
 
+## Tecnologias
 
-## Site que fornece a API grátis: 
+- React 18
+- React Router DOM 6
+- Context API
+- LocalStorage
+- TMDB API
+- CSS responsivo
+
+## Pré-requisitos
+
+Antes de começar, instale:
+
+- [Node.js](https://nodejs.org/) (versão LTS recomendada)
+- npm (instalado junto com o Node.js)
+- Uma chave de API do TMDB
+
+## Configuração da API do TMDB
+
+1. Crie uma conta no [TMDB](https://www.themoviedb.org/signup).
+2. Gere uma chave de API em [Configurações da API](https://www.themoviedb.org/settings/api).
+3. Na raiz do projeto, crie ou edite o arquivo `.env`.
+4. Adicione sua chave no formato abaixo:
+
+```env
+REACT_APP_KEY=sua_chave_do_tmdb_aqui
 ```
-https://www.themoviedb.org/
-```
 
-## Documentação Oficial do projeto:
-```
-https://www.themoviedb.org/documentation/api
-```
+5. Sempre que alterar o `.env`, reinicie o servidor de desenvolvimento.
 
-Irá ser necessário a geração de uma chave privada nesse link:
-```
-https://www.themoviedb.org/settings/api
-```
+> O arquivo `.env` não deve ser enviado ao Git, pois pode conter chaves privadas.
 
-## Token no arquivo .ENV ##
-Para acessar a API Restfull do site é necessário criar um token e colocar em um arquivo .ENV na raíz do projeto. Conforme imagem abaixo:
+## Como executar o projeto
 
-![print](https://user-images.githubusercontent.com/1766790/191596782-51cd52f4-d471-4930-9e33-d792ad4aeeb1.JPG)
+No terminal, dentro da pasta do projeto, execute:
 
-
-## Clonando o Repositório ##
-Com o Git e o Node.js instalado na sua maquina e a **URL** do projeto em mãos, cria em algum lugar do seu pc uma pasta para criarmos uma copia do repositório, dentro dela abra o **cmd** ou **powershell** e digite os comandos abaixo:
-```
-git clone https://github.com/diegocandido/react-filmes.git
-cd react-filmes
+```bash
 npm install
 npm start
 ```
 
-## Tela Inicial do projeto:
+Depois, abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-![screan](https://user-images.githubusercontent.com/81689363/190420116-177e6087-c1dd-4276-bef1-1dd20e575039.PNG)
+## Como usar
 
+### Explorar e pesquisar
 
-## Tela de detalhes do filme:
+- Use o menu superior para filtrar filmes por categoria.
+- Digite o nome de um filme na barra de busca. A pesquisa é realizada automaticamente após a pausa na digitação.
+- Clique em **Saiba mais** ou em um card para abrir os detalhes do filme.
 
-![details](https://user-images.githubusercontent.com/81689363/190419902-82b9ce94-3944-4bdb-ad1c-e35a93b142e1.PNG)
+### Criar conta e fazer login
 
+1. Clique em **Entrar** no menu superior.
+2. Se ainda não possuir uma conta, selecione **Cadastre-se**.
+3. Informe nome, e-mail e senha com pelo menos 6 caracteres.
+4. Após o cadastro, o login é efetuado automaticamente.
 
+### Salvar filmes na lista pessoal
 
- 
+1. Abra a página de um filme.
+2. Com o login realizado, clique em **Salvar na minha lista**.
+3. Acesse **Minha lista** pelo menu superior para ver os filmes salvos.
+4. Clique novamente no botão na página do filme para removê-lo da lista.
+
+### Comentar um filme
+
+1. Faça login.
+2. Abra o filme desejado.
+3. Na seção **Comentários**, escreva sua mensagem e clique em **Publicar**.
+
+### Compartilhar a lista
+
+1. Acesse **Minha lista**.
+2. Clique em **Compartilhar lista**.
+3. Em dispositivos compatíveis, selecione o aplicativo de compartilhamento. Caso contrário, a lista é copiada para a área de transferência.
+
+## Rotas da aplicação
+
+| Rota | Descrição |
+| --- | --- |
+| `/` | Página inicial, categorias e busca |
+| `/movie/:id` | Detalhes, trailer, favoritos e comentários |
+| `/login` | Login |
+| `/register` | Cadastro |
+| `/my-list` | Lista pessoal de filmes |
+
+## Comandos disponíveis
+
+```bash
+# Executa a aplicação em desenvolvimento
+npm start
+
+# Gera a versão otimizada para produção na pasta build
+npm run build
+
+# Executa os testes configurados
+npm test
+```
