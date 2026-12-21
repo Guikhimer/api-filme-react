@@ -1,6 +1,6 @@
 # CineVerse
 
-Aplicação web de catálogo de filmes criada com React e integrada à API do [TMDB](https://www.themoviedb.org/). Ela permite explorar títulos, pesquisar filmes, consultar detalhes, criar uma conta e montar uma lista pessoal.
+CineVerse é um catálogo de filmes em React integrado à API do [TMDB](https://www.themoviedb.org/). A interface permite pesquisar títulos, consultar detalhes e organizar uma lista pessoal.
 
 ## Funcionalidades
 
